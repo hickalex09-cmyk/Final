@@ -106,9 +106,9 @@ void clearInput() {
     cin.ignore(10000, '\n');
 }
 
-bool readChoice(int& choice) {
-    cout << "\n Enter your choice: " << endl;
-    cin >> choice;
+bool readChoice(int* choice) {
+    cout << "\nEnter your choice: ";
+    cin >> *choice;
     if (cin.fail()) {
         cout << "Invalid input, please enter a number." << endl;
         clearInput();
@@ -116,9 +116,9 @@ bool readChoice(int& choice) {
     }
     return true;
 }
-bool readNumber(const string& prompt, double& value) {
+bool readNumber(const string& prompt, double* value) {
     cout << prompt;
-    cin >> value;
+    cin >> *value;
 
     if (cin.fail()) {
         cout << "Invalid number." << endl;
@@ -127,14 +127,14 @@ bool readNumber(const string& prompt, double& value) {
     }
     return true;
 }
-void trigMenu(Calculator& calculator) {
+void trigMenu(Calculator* calculator) {
     int choice;
     double num;
 
     while (true) {
-        calculator.displayTrigMenu();
+        calculator->displayTrigMenu();
 
-        if (!readChoice(choice)) {
+        if (!readChoice(&choice)) {
             continue;
         }
         if (choice == 0) {
@@ -151,25 +151,25 @@ void trigMenu(Calculator& calculator) {
         else {
             prompt = "Enter value: ";
         }
-        if (!readNumber(prompt, num)) {
+        if (!readNumber(prompt, &num)) {
             continue;
         }
 
         switch (choice) {
 
         case 1:
-            cout << "sin(" << num << "°) = " << calculator.sine(num) << endl;
+            cout << "sin(" << num << "°) = " << calculator->sine(num) << endl;
             break;
 
         case 2:
-            cout << "cos(" << num << "°) = " << calculator.cosine(num) << endl;
+            cout << "cos(" << num << "°) = " << calculator->cosine(num) << endl;
             break;
         case 3:
-            if (fabs(calculator.cosine(num)) < 1e-10) {
+            if (fabs(calculator->cosine(num)) < 1e-10) {
                 cout << "Error: tan(" << num << "°) is undefined" << endl;
             }
             else {
-                cout << "tan(" << num << "°) = " << calculator.tangent(num) << endl;
+                cout << "tan(" << num << "°) = " << calculator->tangent(num) << endl;
             }
             break;
         case 4:
@@ -177,7 +177,7 @@ void trigMenu(Calculator& calculator) {
                 cout << "Error: arcsin value must be between -1 and 1" << endl;
             }
             else {
-                cout << "arcsin(" << num <<") = " << calculator.arcsine(num) << "°" << endl;
+                cout << "arcsin(" << num << ") = " << calculator->arcsine(num) << "°" << endl;
             }
             break;
         case 5:
@@ -185,23 +185,23 @@ void trigMenu(Calculator& calculator) {
                 cout << "Error: arccos value must be between -1 and 1" << endl;
             }
             else {
-                cout << "arccos(" << num << ") = " << calculator.arccosine(num) << "°" << endl;
+                cout << "arccos(" << num << ") = " << calculator->arccosine(num) << "°" << endl;
             }
             break;
         case 6:
-            cout << "arctan(" << num << ") = " << calculator.arctangent(num) << "°" << endl;
+            cout << "arctan(" << num << ") = " << calculator->arctangent(num) << "°" << endl;
             break;
         }
     }
 }
 
-void logMenu(Calculator& calculator) {
+void logMenu(Calculator* calculator) {
     int choice;
     double num, base;
 
     while (true) {
-        calculator.displayLogMenu();
-        if (!readChoice(choice)) {
+        calculator->displayLogMenu();
+        if (!readChoice(&choice)) {
             continue;
         }
         if (choice == 0) {
@@ -211,7 +211,7 @@ void logMenu(Calculator& calculator) {
             cout << "Invalid input please try again." << endl;
             continue;
         }
-        if (!readNumber("Enter number: ", num)) {
+        if (!readNumber("Enter number: ", &num)) {
             continue;
         }
         if (num <= 0) {
@@ -222,20 +222,20 @@ void logMenu(Calculator& calculator) {
         switch (choice) {
 
         case 1:
-            cout << "ln(" << num << ") = " << calculator.naturalLog(num) << endl;
+            cout << "ln(" << num << ") = " << calculator->naturalLog(num) << endl;
             break;
         case 2:
-            cout << "log10(" << num << ") = " << calculator.logBase10(num) << endl;
+            cout << "log10(" << num << ") = " << calculator->logBase10(num) << endl;
             break;
         case 3:
-            if (!readNumber("Enter log base: ", base)) {
+            if (!readNumber("Enter log base: ", &base)) {
                 break;
             }
             if (base <= 0 || base == 1) {
                 cout << "Error: Base must be positive and not equal to 1." << endl;
             }
             else {
-                cout << "log_" << base << "( " << num << ") = " << calculator.logBase(num, base) << endl;
+                cout << "log_" << base << "(" << num << ") = " << calculator->logBase(num, base) << endl;
             }
             break;
         }
@@ -254,7 +254,7 @@ int main() {
 
         calculator.displayMenu();
 
-        if (!readChoice(choice)) {
+        if (!readChoice(&choice)) {
             continue;
         }
 
@@ -265,11 +265,11 @@ int main() {
         }
 
         if (choice == 7) {
-            trigMenu(calculator);
+            trigMenu(&calculator);
             continue;
         }
         if (choice == 8) {
-            logMenu(calculator);
+            logMenu(&calculator);
             continue;
         }
 
@@ -278,7 +278,7 @@ int main() {
             continue;
         }
         if (choice == 5) {
-            if (!readNumber("Enter number: ", num1)) {
+            if (!readNumber("Enter number: ", &num1)) {
                 continue;
             }
             if (num1 < 0) {
@@ -302,10 +302,10 @@ int main() {
             secondPrompt = "Enter second number: ";
         }
 
-        if (!readNumber(firstPrompt, num1)) {
+        if (!readNumber(firstPrompt, &num1)) {
             continue;
         }
-        if (!readNumber(secondPrompt, num2)) {
+        if (!readNumber(secondPrompt, &num2)) {
             continue;
         }
 
