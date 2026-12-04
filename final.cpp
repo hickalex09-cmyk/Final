@@ -1,41 +1,50 @@
 #include <iostream>
 #include <cmath>
 #include <numbers>
+#include <string>
+#include <vector>
 using namespace std;
 
 // Scientific Calculator class
 class Calculator {
 public:
 
-    // Display calculator menu
+    // Display calculator menu (options stored in a vector)
     void displayMenu() {
+        const vector<string> options = { "Addition", "Subtraction", "Multiplication",
+                                         "Division", "Square Root", "Power",
+                                         "Trigonometric Functions", "Logarithmic Functions" };
+
         cout << "\n=== Scientific Calculator ===" << endl;
-        cout << "1. Addition" << endl;
-        cout << "2. Subtraction" << endl;
-        cout << "3. Multiplication" << endl;
-        cout << "4. Division" << endl;
-        cout << "--- Scientific ---" << endl;
-        cout << "5. Square Root" << endl;
-        cout << "6. Power" << endl;
-        cout << "7. Trigonometric Functions" << endl;
-        cout << "8. Logarithmic Functions" << endl;
+        for (size_t i = 0; i < options.size(); i++) {
+            if (i == 4) {
+                cout << "--- Scientific ---" << endl;
+            }
+            cout << i + 1 << ". " << options[i] << endl;
+        }
         cout << "0. Exit" << endl;
     }
+
+    // Display trig submenu (options stored in a vector)
     void displayTrigMenu() {
+        const vector<string> options = { "Sine", "Cosine", "Tangent",
+                                         "Arcsine", "Arccosine", "Arctangent" };
+
         cout << "\n--- Trigonometric Functions (degrees) ---" << endl;
-        cout << "1. Sine" << endl;
-        cout << "2. Cosine" << endl;
-        cout << "3. Tangent" << endl;
-        cout << "4. Arcsine" << endl;
-        cout << "5. Arccosine" << endl;
-        cout << "6. Arctangent" << endl;
+        for (size_t i = 0; i < options.size(); i++) {
+            cout << i + 1 << ". " << options[i] << endl;
+        }
         cout << "0. Back to Main Menu" << endl;
     }
+
+    // Display log submenu (options stored in a vector)
     void displayLogMenu() {
+        const vector<string> options = { "Natural Log (ln)", "Log base 10", "Log base b" };
+
         cout << "\n--- Logarithmic Functions ---" << endl;
-        cout << "1. Natural Log (ln)" << endl;
-        cout << "2. Log base 10" << endl;
-        cout << "3. Log base b" << endl;
+        for (size_t i = 0; i < options.size(); i++) {
+            cout << i + 1 << ". " << options[i] << endl;
+        }
         cout << "0. Back to Main Menu" << endl;
     }
 
@@ -158,18 +167,18 @@ void trigMenu(Calculator* calculator) {
         switch (choice) {
 
         case 1:
-            cout << "sin(" << num << "°) = " << calculator->sine(num) << endl;
+            cout << "sin(" << num << "deg) = " << calculator->sine(num) << endl;
             break;
 
         case 2:
-            cout << "cos(" << num << "°) = " << calculator->cosine(num) << endl;
+            cout << "cos(" << num << "deg) = " << calculator->cosine(num) << endl;
             break;
         case 3:
             if (fabs(calculator->cosine(num)) < 1e-10) {
-                cout << "Error: tan(" << num << "°) is undefined" << endl;
+                cout << "Error: tan(" << num << "deg) is undefined" << endl;
             }
             else {
-                cout << "tan(" << num << "°) = " << calculator->tangent(num) << endl;
+                cout << "tan(" << num << "deg) = " << calculator->tangent(num) << endl;
             }
             break;
         case 4:
@@ -177,7 +186,7 @@ void trigMenu(Calculator* calculator) {
                 cout << "Error: arcsin value must be between -1 and 1" << endl;
             }
             else {
-                cout << "arcsin(" << num << ") = " << calculator->arcsine(num) << "°" << endl;
+                cout << "arcsin(" << num << ") = " << calculator->arcsine(num) << "deg" << endl;
             }
             break;
         case 5:
@@ -185,11 +194,11 @@ void trigMenu(Calculator* calculator) {
                 cout << "Error: arccos value must be between -1 and 1" << endl;
             }
             else {
-                cout << "arccos(" << num << ") = " << calculator->arccosine(num) << "°" << endl;
+                cout << "arccos(" << num << ") = " << calculator->arccosine(num) << "deg" << endl;
             }
             break;
         case 6:
-            cout << "arctan(" << num << ") = " << calculator->arctangent(num) << "°" << endl;
+            cout << "arctan(" << num << ") = " << calculator->arctangent(num) << "deg" << endl;
             break;
         }
     }
@@ -337,10 +346,4 @@ int main() {
             }
             break;
         case 6:
-            cout << "Result: " << calculator.power(num1, num2) << endl;
-            break;
-        }
-    }
-
-    return 0;
-}
+            cout << "Result: " << calculator.power(num1, num2)
